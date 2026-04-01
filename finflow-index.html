@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinFlow — Assistente Financeiro para Empresas</title>
+<style>
+/* Reset e base */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08080f;--bg2:#0f0f1a;--bg3:#16162a;
+  --border:#1e1e30;--border2:#2a2a45;
+  --text:#f0f0ff;--text2:#8888aa;--text3:#44445a;
+  --green:#00e5a0;--green2:#00b87c;--gd:#0a2018;
+  --red:#ff4d6d;--blue:#4d8fff;--yellow:#ffcc44;--purple:#aa77ff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,15,.95);border-bottom:1px solid var(--border);padding:0 5%}
+.nav-inner{max-width:1100px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:20px;font-weight:800;letter-spacing:-0.5px}
+.nav-logo span{color:var(--green)}
+.nav-cta{background:var(--green);color:#000;font-weight:600;padding:8px 20px;border-radius:8px;font-size:13px;cursor:pointer;border:none;transition:.2s;text-decoration:none}
+.nav-cta:hover{background:var(--green2)}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 5% 60px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gd);border:1px solid rgba(0,229,160,.2);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--green);margin-bottom:28px}
+.hero h1{font-size:clamp(32px,6vw,68px);font-weight:800;line-height:1.08;letter-spacing:-2px;max-width:780px;margin-bottom:20px}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{font-size:clamp(14px,2vw,17px);color:var(--text2);max-width:480px;line-height:1.7;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.btn-green{background:var(--green);color:#000;font-weight:600;padding:13px 28px;border-radius:10px;font-size:14px;cursor:pointer;border:none;transition:.2s;text-decoration:none;display:inline-block}
+.btn-green:hover{background:var(--green2)}
+.btn-outline{background:transparent;color:var(--text);padding:13px 28px;border-radius:10px;font-size:14px;cursor:pointer;border:1px solid var(--border2);transition:.2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:var(--bg2)}
+.hero-note{font-size:12px;color:var(--text3)}
+.hero-note span{color:var(--green)}
+.stats-row{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap;justify-content:center}
+.stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;text-align:center}
+.stat-val{font-size:26px;font-weight:800;color:var(--green)}
+.stat-label{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-eyebrow{font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.sec-title{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.sec-sub{font-size:14px;color:var(--text2);max-width:500px;line-height:1.7}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:48px}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px}
+.feat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:20px}
+.feat-title{font-size:15px;font-weight:600;margin-bottom:8px}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* PRICING */
+.pricing-bg{background:var(--bg2)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:48px;margin-bottom:16px}
+.price-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative}
+.price-card.pop{border:2px solid var(--green)}
+.pop-label{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;font-size:10px;font-weight:700;padding:2px 12px;border-radius:20px;white-space:nowrap}
+.price-name{font-size:13px;font-weight:500;margin-bottom:8px}
+.price-val{font-size:30px;font-weight:800;color:var(--green);line-height:1}
+.price-val sup{font-size:13px;font-weight:400;color:var(--text2);vertical-align:top;margin-top:4px;display:inline-block}
+.price-period{font-size:11px;color:var(--text2);margin:6px 0 14px}
+.price-feats{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.pf{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:7px}
+.pf::before{content:'✓';color:var(--green);font-size:11px}
+.price-btn{width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.price-btn.g{background:var(--green);color:#000}
+.price-btn.g:hover{background:var(--green2)}
+.price-btn.o{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.price-btn.o:hover{background:var(--bg2)}
+.vitali{background:linear-gradient(90deg,#0a2018,#0d2820);border:1px solid rgba(0,229,160,.2);border-radius:14px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.vt-info{display:flex;align-items:center;gap:14px}
+.vt-title{font-size:16px;font-weight:600;color:var(--green)}
+.vt-desc{font-size:12px;color:rgba(0,229,160,.5);margin-top:2px}
+.vt-price{font-size:28px;font-weight:800;color:var(--green)}
+.vt-price sup{font-size:12px;font-weight:400;color:rgba(0,229,160,.5);vertical-align:top;margin-top:4px;display:inline-block}
+.vt-btn{background:var(--green);color:#000;padding:10px 22px;border-radius:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.vt-btn:hover{background:var(--green2)}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:48px}
+.test-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px}
+.stars{display:flex;gap:3px;margin-bottom:12px}
+.star{width:12px;height:12px;background:var(--yellow);border-radius:2px}
+.test-text{font-size:13px;color:var(--text2);line-height:1.7;font-style:italic;margin-bottom:14px}
+.test-author{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.test-name{font-size:13px;font-weight:500}
+.test-role{font-size:11px;color:var(--text2)}
+
+/* FAQ */
+.faq-wrap{max-width:680px;margin:48px auto 0}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{padding:16px 0;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q:hover{color:var(--green)}
+.faq-ico{color:var(--text2);font-size:18px;transition:.2s}
+.faq-a{font-size:13px;color:var(--text2);padding:0 0 14px;line-height:1.7;display:none}
+.faq-a.open{display:block}
+
+/* CTA FINAL */
+.cta-section{padding:100px 5%;text-align:center;background:var(--bg2);border-top:1px solid var(--border)}
+.cta-title{font-size:clamp(26px,5vw,50px);font-weight:800;letter-spacing:-1.5px;margin-bottom:14px}
+.cta-title em{color:var(--green);font-style:normal}
+.cta-sub{font-size:15px;color:var(--text2);max-width:440px;margin:0 auto 32px;line-height:1.7}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:32px 5%}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-size:18px;font-weight:800}
+.footer-logo span{color:var(--green)}
+.footer-copy{font-size:12px;color:var(--text3)}
+
+@media(max-width:600px){
+  .vitali{flex-direction:column;text-align:center}
+  .vt-info{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Fin<span>Flow</span></div>
+    <a class="nav-cta" href="#pricing">Começar grátis</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">✦ Gestão financeira para pequenas e médias empresas</div>
+  <h1>Controle financeiro que <em>sua empresa merece</em></h1>
+  <p>Chega de planilhas bagunçadas. Entradas, saídas, relatórios e fluxo de caixa — automático, em um só lugar.</p>
+  <div class="hero-btns">
+    <a class="btn-green" href="#pricing">Começar 7 dias grátis</a>
+    <a class="btn-outline" href="#features">Ver funcionalidades</a>
+  </div>
+  <div class="hero-note">Sem cartão de crédito · <span>7 dias grátis</span> · Cancele quando quiser</div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-val">+2.4k</div><div class="stat-label">empresas ativas</div></div>
+    <div class="stat-box"><div class="stat-val">98%</div><div class="stat-label">satisfação</div></div>
+    <div class="stat-box"><div class="stat-val">5min</div><div class="stat-label">para configurar</div></div>
+    <div class="stat-box"><div class="stat-val">R$0</div><div class="stat-label">para começar</div></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Funcionalidades</div>
+    <div class="sec-title">Tudo que você precisa,<br>em um só lugar</div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#0a2018">📊</div>
+        <div class="feat-title">Dashboard em tempo real</div>
+        <div class="feat-desc">KPIs de receita, despesa e saldo atualizados a cada lançamento. Visão clara do dinheiro da sua empresa.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#0a1020">📈</div>
+        <div class="feat-title">Fluxo de caixa projetado</div>
+        <div class="feat-desc">Veja quanto vai entrar e sair nos próximos meses. Tome decisões antes que os problemas apareçam.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#1a1020">🏷️</div>
+        <div class="feat-title">Categorias inteligentes</div>
+        <div class="feat-desc">Organize receitas e despesas por categorias personalizadas. Saiba exatamente onde cada real está.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#201800">📄</div>
+        <div class="feat-title">Relatórios automáticos</div>
+        <div class="feat-desc">DRE, comparativos e margens gerados automaticamente. Exporte em PDF ou Excel com um clique.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#0a2018">💳</div>
+        <div class="feat-title">Integrado com Mercado Pago</div>
+        <div class="feat-desc">Pagamentos via Pix, cartão e boleto. Acesso liberado automaticamente após a confirmação.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#0a1020">🎯</div>
+        <div class="feat-title">Orçamento por categoria</div>
+        <div class="feat-desc">Defina metas de gastos por área e receba alertas quando estiver próximo do limite.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-bg" id="pricing">
+  <div class="sec-inner">
+    <div style="text-align:center">
+      <div class="sec-eyebrow">Planos e preços</div>
+      <div class="sec-title">Simples, justo e sem surpresas</div>
+      <div class="sec-sub" style="margin:0 auto">Comece grátis por 7 dias. Sem cartão de crédito.</div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">1 Mês</div>
+        <div class="price-val"><sup>R$</sup>49<sup>,90</sup></div>
+        <div class="price-period">por mês</div>
+        <div class="price-feats">
+          <div class="pf">Dashboard completo</div>
+          <div class="pf">Lançamentos ilimitados</div>
+          <div class="pf">Categorias personalizadas</div>
+          <div class="pf">Resumo mensal</div>
+          <div class="pf">Suporte por e-mail</div>
+        </div>
+        <button class="price-btn o" onclick="abrirCheckout('1 Mês','49,90')">Começar grátis</button>
+      </div>
+      <div class="price-card pop">
+        <div class="pop-label">Mais popular</div>
+        <div class="price-name">3 Meses</div>
+        <div class="price-val"><sup>R$</sup>89<sup>,90</sup></div>
+        <div class="price-period">por trimestre · R$ 29,97/mês</div>
+        <div class="price-feats">
+          <div class="pf">Tudo do plano mensal</div>
+          <div class="pf">Fluxo de caixa</div>
+          <div class="pf">Orçamento por categoria</div>
+          <div class="pf">Relatórios avançados</div>
+          <div class="pf">Suporte prioritário</div>
+        </div>
+        <button class="price-btn g" onclick="abrirCheckout('3 Meses','89,90')">Começar grátis</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">6 Meses</div>
+        <div class="price-val"><sup>R$</sup>129<sup>,90</sup></div>
+        <div class="price-period">por semestre · R$ 21,65/mês</div>
+        <div class="price-feats">
+          <div class="pf">Tudo do plano trimestral</div>
+          <div class="pf">Exportação PDF/Excel</div>
+          <div class="pf">Multi-usuários (até 3)</div>
+          <div class="pf">Projeções automáticas</div>
+          <div class="pf">Suporte via chat</div>
+        </div>
+        <button class="price-btn o" onclick="abrirCheckout('6 Meses','129,90')">Começar grátis</button>
+      </div>
+    </div>
+    <div class="vitali">
+      <div class="vt-info">
+        <div style="font-size:28px">⭐</div>
+        <div>
+          <div class="vt-title">Acesso Vitalício</div>
+          <div class="vt-desc">Pague uma vez · use para sempre · todas as atualizações inclusas</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">
+        <div><div class="vt-price"><sup>R$</sup>169<sup>,90</sup></div><div style="font-size:10px;color:rgba(0,229,160,.4)">pagamento único</div></div>
+        <button class="vt-btn" onclick="abrirCheckout('Vitalício','169,90')">Garantir acesso vitalício</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Depoimentos</div>
+    <div class="sec-title">Quem usa, não volta para planilha</div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <div class="test-text">"Antes eu perdia 2 dias por mês só fechando o financeiro. Hoje leva 20 minutos. O FinFlow mudou completamente minha gestão."</div>
+        <div class="test-author">
+          <div class="avatar" style="background:#0a2018;color:#00e5a0">DR</div>
+          <div><div class="test-name">Dra. Renata Lima</div><div class="test-role">Clínica Saúde+ · SP</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <div class="test-text">"O fluxo de caixa projetado me salvou. Percebi que ia faltar dinheiro em 2 meses e me planejei antes. Indispensável."</div>
+        <div class="test-author">
+          <div class="avatar" style="background:#0a1020;color:#4d8fff">MC</div>
+          <div><div class="test-name">Marcos Costa</div><div class="test-role">Construtora Magna · Recife</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <div class="test-text">"Finalmente consigo mostrar um DRE pro meu contador sem precisar de ajuda. Vale muito o investimento."</div>
+        <div class="test-author">
+          <div class="avatar" style="background:#1a1020;color:#aa77ff">JS</div>
+          <div><div class="test-name">Julia Souza</div><div class="test-role">Studio Pixel · BH</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sec-inner">
+    <div style="text-align:center">
+      <div class="sec-eyebrow">Dúvidas</div>
+      <div class="sec-title">Perguntas frequentes</div>
+    </div>
+    <div class="faq-wrap" id="faq-list"></div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-title">Pronto para ter controle <em>de verdade</em>?</div>
+  <div class="cta-sub">Configure em 5 minutos e veja seus resultados já no primeiro mês.</div>
+  <a class="btn-green" href="#pricing" style="font-size:15px;padding:14px 34px">Começar 7 dias grátis</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Fin<span>Flow</span></div>
+    <div class="footer-copy">© 2025 FinFlow · Todos os direitos reservados</div>
+  </div>
+</footer>
+
+<!-- MODAL CHECKOUT -->
+<div id="modal-bg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:#0f0f1a;border:1px solid #2a2a45;border-radius:16px;padding:28px;width:460px;max-width:90vw;max-height:90vh;overflow-y:auto">
+    <div style="font-size:17px;font-weight:700;margin-bottom:4px">Finalizar assinatura</div>
+    <div style="font-size:12px;color:#8888aa;margin-bottom:18px">Plano: <span id="modal-plano" style="color:#00e5a0"></span></div>
+    <div style="background:#16162a;border:1px solid #2a2a45;border-radius:10px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px">Total a pagar</span>
+      <span id="modal-preco" style="font-size:20px;font-weight:700;color:#00e5a0"></span>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:11px;color:#8888aa;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">Nome completo</label>
+      <input id="m-nome" type="text" placeholder="Seu nome" style="width:100%;padding:9px 12px;background:#16162a;border:1px solid #2a2a45;border-radius:8px;color:#f0f0ff;font-size:13px;outline:none">
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:11px;color:#8888aa;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">E-mail</label>
+      <input id="m-email" type="email" placeholder="seu@email.com" style="width:100%;padding:9px 12px;background:#16162a;border:1px solid #2a2a45;border-radius:8px;color:#f0f0ff;font-size:13px;outline:none">
+    </div>
+    <div style="margin-bottom:18px">
+      <label style="font-size:11px;color:#8888aa;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px">CPF</label>
+      <input id="m-cpf" type="text" placeholder="000.000.000-00" maxlength="14" style="width:100%;padding:9px 12px;background:#16162a;border:1px solid #2a2a45;border-radius:8px;color:#f0f0ff;font-size:13px;outline:none">
+    </div>
+    <div id="mp-status" style="display:none;padding:10px 13px;border-radius:8px;font-size:12px;margin-bottom:14px"></div>
+    <div style="display:flex;gap:10px">
+      <button onclick="fecharModal()" style="flex:1;padding:10px;background:transparent;border:1px solid #2a2a45;border-radius:8px;font-size:13px;cursor:pointer;color:#8888aa">Cancelar</button>
+      <button onclick="pagar()" id="btn-pagar" style="flex:2;padding:10px;background:#00e5a0;color:#000;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">Ir para pagamento</button>
+    </div>
+    <div style="font-size:11px;color:#44445a;text-align:center;margin-top:10px">🔒 Pagamento seguro via Mercado Pago</div>
+  </div>
+</div>
+
+<script>
+const MP_ACCESS_TOKEN = 'TEST-6101164676360575-033016-9181770df712c9cca4bfbe3f0a786963-2603561496';
+const MP_PUBLIC_KEY   = 'TEST-c67a63aa-d647-4927-8678-35d1eae6779e';
+
+let planoAtual = '', precoAtual = 0;
+
+const faqs = [
+  {q:'Precisa de conhecimento contábil?', a:'Não! O FinFlow foi feito para empreendedores. A interface é simples e qualquer pessoa consegue usar em minutos.'},
+  {q:'Posso cancelar quando quiser?', a:'Sim, sem burocracia. Você cancela pelo painel com um clique. Sem multa nem fidelidade mínima.'},
+  {q:'O plano vitalício inclui atualizações?', a:'Sim! Todas as funcionalidades futuras estarão disponíveis sem custo adicional para quem tem o plano vitalício.'},
+  {q:'Quais formas de pagamento são aceitas?', a:'Pix, cartão de crédito (Visa, Mastercard, Elo, AmEx) e boleto bancário, via Mercado Pago.'},
+  {q:'Como funciona o período grátis?', a:'7 dias de acesso completo sem cartão de crédito. Ao final você escolhe um plano ou encerra sem custo.'},
+  {q:'Funciona para qualquer tipo de empresa?', a:'Sim. Ideal para MEI, ME e EPP de qualquer segmento — comércio, serviços, saúde, construção, tecnologia.'},
+];
+
+document.getElementById('faq-list').innerHTML = faqs.map((f,i) => `
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(${i})">
+      <span>${f.q}</span><span class="faq-ico" id="fi-${i}">+</span>
+    </div>
+    <div class="faq-a" id="fa-${i}">${f.a}</div>
+  </div>`).join('');
+
+function toggleFaq(i){
+  const a=document.getElementById('fa-'+i), ico=document.getElementById('fi-'+i);
+  const open=a.classList.contains('open');
+  a.classList.toggle('open',!open);
+  ico.textContent=open?'+':'−';
+}
+
+function abrirCheckout(plano, preco){
+  planoAtual = plano;
+  precoAtual = parseFloat(preco.replace(',','.'));
+  document.getElementById('modal-plano').textContent = 'FinFlow ' + plano;
+  document.getElementById('modal-preco').textContent = 'R$ ' + preco;
+  document.getElementById('modal-bg').style.display = 'flex';
+  document.getElementById('mp-status').style.display = 'none';
+}
+
+function fecharModal(){
+  document.getElementById('modal-bg').style.display = 'none';
+}
+
+async function pagar(){
+  const nome  = document.getElementById('m-nome').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  const cpf   = document.getElementById('m-cpf').value.replace(/\D/g,'');
+  if(!nome || !email || cpf.length < 11){ mostrarStatus('error','Preencha nome, e-mail e CPF.'); return; }
+
+  mostrarStatus('loading','Criando pagamento no Mercado Pago...');
+  document.getElementById('btn-pagar').disabled = true;
+
+  try {
+    const res = await fetch('https://api.mercadopago.com/checkout/preferences', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer '+MP_ACCESS_TOKEN },
+      body: JSON.stringify({
+        items:[{ title:'FinFlow — Plano '+planoAtual, quantity:1, currency_id:'BRL', unit_price:precoAtual }],
+        payer:{ name:nome, email:email, identification:{ type:'CPF', number:cpf } },
+        back_urls:{ success:window.location.origin+'/sucesso', failure:window.location.origin, pending:window.location.origin },
+        auto_return:'approved',
+        statement_descriptor:'FINFLOW',
+        external_reference:'finflow-'+Date.now(),
+        metadata:{ plano:planoAtual, usuario:email }
+      })
+    });
+    const data = await res.json();
+    mostrarStatus('success','Redirecionando para o pagamento...');
+    setTimeout(()=>{ window.open(data.sandbox_init_point || data.init_point, '_blank'); }, 1200);
+  } catch(e) {
+    mostrarStatus('error','Erro: '+e.message);
+  }
+  document.getElementById('btn-pagar').disabled = false;
+}
+
+function mostrarStatus(tipo, msg){
+  const el = document.getElementById('mp-status');
+  el.style.display = 'flex';
+  el.style.alignItems = 'center';
+  el.style.gap = '8px';
+  const cores = { loading:['#16162a','#8888aa','#2a2a45'], success:['#0a2018','#00e5a0','rgba(0,229,160,.2)'], error:['#200a10','#ff4d6d','rgba(255,77,109,.2)'] };
+  const [bg,color,border] = cores[tipo];
+  el.style.background = bg; el.style.color = color; el.style.border = '1px solid '+border; el.style.borderRadius = '8px'; el.style.padding = '10px 13px';
+  el.innerHTML = (tipo==='loading'?'<div style="width:12px;height:12px;border:2px solid #2a2a45;border-top-color:#00e5a0;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0"></div>':'') + '<span>'+msg+'</span>';
+}
+
+document.getElementById('modal-bg').addEventListener('click', e=>{ if(e.target===document.getElementById('modal-bg')) fecharModal(); });
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>
